@@ -1,0 +1,24 @@
+@page "/zamowienia"
+<PageTitle>Zamówienia</PageTitle>
+<h1>Zamówienia</h1>
+@inject DemoData Data
+<table>
+    <thead><tr><th>ID zamówienia</th><th>Status zamówienia</th></tr></thead>
+    <tbody>
+        @foreach (var item in Data.Orders)
+        {
+            <tr class="selectable" @onclick="() => selected = item">
+                <td><button class="link" @onclick="() => selected = item" @onclick:stopPropagation>#@item.Id</button></td>
+                <td>@item.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a class="back" href="/">← Powrót do menu głównego</a>
+@if (selected is not null)
+{
+    <OrderDetailsDialog Item="selected" OnClose="() => selected = null" />
+}
+@code {
+    private Order? selected;
+}

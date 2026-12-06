@@ -1,0 +1,22 @@
+@page "/magazyn"
+<PageTitle>Magazyn</PageTitle>
+<h1>Magazyn</h1>
+@inject DemoData Data
+<table>
+    <thead><tr><th>Produkt</th><th>Dostępne</th><th>Zarezerwowane</th></tr></thead>
+    <tbody>
+        @foreach (var product in Data.Products)
+        {
+            <tr><td>@product.Name</td><td>@product.Available</td><td>@product.Reserved</td></tr>
+        }
+    </tbody>
+</table>
+<button @onclick="() => open = true">Uzupełnij magazyn</button>
+<a class="back" href="/">← Powrót do menu głównego</a>
+@if (open)
+{
+    <RestockDialog OnClose="() => open = false" />
+}
+@code {
+    private bool open;
+}

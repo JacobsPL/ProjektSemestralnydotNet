@@ -1,0 +1,13 @@
+<Modal Title="Szczegóły zamówienia" OnClose="OnClose">
+    <p>Zamówienie #@Item.Id · @Item.Status</p>
+    <ul>
+        @foreach (var line in Item.Lines)
+        {
+            <li>@line.ProductName — @line.Quantity szt.</li>
+        }
+    </ul>
+</Modal>
+@code {
+    [Parameter, EditorRequired] public Order Item { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+}

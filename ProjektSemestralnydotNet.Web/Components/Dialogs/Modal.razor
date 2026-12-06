@@ -1,0 +1,22 @@
+@inject IJSRuntime JS
+<dialog @ref="element" aria-label="@Title" @onkeydown="HandleKey">
+    <h2>@Title</h2>
+    @ChildContent
+    <button type="button" @onclick="OnClose">@CloseLabel</button>
+</dialog>
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public string CloseLabel { get; set; } = "Zamknij";
+    private ElementReference element;
+
+    private Task HandleKey(KeyboardEventArgs args) =>
+        args.Key == "Escape" ? OnClose.InvokeAsync() : Task.CompletedTask;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await JS.InvokeVoidAsync("openDemoDialog", element);
+    }
+}

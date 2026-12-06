@@ -1,0 +1,69 @@
+@page "/"
+@inject DemoData Data
+
+<PageTitle>Centrum operacyjne</PageTitle>
+
+<div class="dashboard">
+    <h1>Centrum operacyjne</h1>
+
+    <nav class="module-grid" aria-label="Moduły aplikacji">
+        <a class="module orders-module" href="/zamowienia">
+            <div class="module-heading">
+                <h2>Zamówienia</h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="order-count">@Data.Orders.Count</div>
+            <span class="count-label">Liczba zamówień</span>
+
+            <div class="order-preview">
+                @foreach (var order in Data.Orders.OrderByDescending(o => o.Id).Take(3))
+                {
+                    <div class="preview-row">
+                        <span class="order-id">#@order.Id</span>
+                        <span class="order-status">@order.Status</span>
+                    </div>
+                }
+            </div>
+        </a>
+
+        <a class="module inventory-module" href="/magazyn">
+            <div class="module-heading">
+                <h2>Magazyn</h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="stock-summary">
+                <div>
+                    <strong>@Data.Products.Sum(p => p.Available)</strong>
+                    <span>Dostępne sztuki</span>
+                </div>
+                <div>
+                    <strong>@Data.Products.Sum(p => p.Reserved)</strong>
+                    <span>Zarezerwowane</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="module shipping-module" href="/wysylki">
+            <div class="module-heading">
+                <h2>Wysyłki</h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="shipping-summary">
+                <strong>@Data.Shipments.Count</strong>
+                <span>Liczba przesyłek</span>
+            </div>
+        </a>
+    </nav>
+
+    <nav class="dashboard-actions" aria-label="Narzędzia">
+        <a class="primary-action" href="/nowe">
+            <span aria-hidden="true">＋</span> Złóż zamówienie
+        </a>
+        <a class="secondary-action" href="/logi">
+            Wyświetl logi <span aria-hidden="true">→</span>
+        </a>
+    </nav>
+</div>

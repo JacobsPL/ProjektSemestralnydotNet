@@ -1,0 +1,45 @@
+@page "/platnosc"
+<PageTitle>Płatność</PageTitle>
+<h1>Płatność</h1>
+@inject DemoData Data
+@inject NavigationManager Navigation
+@if (Data.Draft.Length == 0)
+{
+    <p>Brak zamówienia do symulacji.</p>
+    <a href="nowe">Złóż zamówienie</a>
+}
+else
+{
+    <ul>
+        @foreach (var line in Data.Draft)
+        {
+            <li>@line.ProductName — @line.Quantity szt.</li>
+        }
+    </ul>
+    <p>Stan konta: @Data.Balance.ToString("F2") zł</p>
+    @foreach (var option in options)
+    {
+        <button @onclick="() => message = option.Message">@option.Label</button>
+    }
+    @if (message is not null)
+    {
+        <Modal Title="Wynik płatności"
+               CloseLabel="Powrót do menu"
+               OnClose="ReturnToMenu">
+            <p>@message</p>
+        </Modal>
+    }
+}
+@code {
+    private string? message;
+    private readonly (string Label, string Message)[] options =
+    [
+        ("Payment OK", "Płatność zaakceptowana."),
+        ("Payment not OK", "Płatność odrzucona."),
+        ("Payment Error", "Błąd techniczny płatności.")
+    ];
+    private void ReturnToMenu()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

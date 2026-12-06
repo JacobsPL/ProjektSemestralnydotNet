@@ -1,0 +1,44 @@
+@page "/nowe"
+<PageTitle>Złóż zamówienie</PageTitle>
+<h1>Złóż zamówienie</h1>
+@inject DemoData Data
+@inject NavigationManager Navigation
+<form @onsubmit="Continue" @onsubmit:preventDefault>
+    <fieldset><legend>Produkty i liczba sztuk</legend>
+        @foreach (var product in Data.Products)
+        {
+            <label>@product.Name <input type="number" min="0" required @bind="quantities[product.Name]" /></label>
+        }
+    </fieldset>
+    <label>Stan konta (zł) <input type="number" min="0" step="0.01" required @bind="balance" /></label>
+    @if (error is not null)
+    {
+        <p role="alert">@error</p>
+    }
+    <button>Przejdź do płatności</button>
+</form>
+<a class="back" href="/">← Powrót do menu głównego</a>
+@code {
+    private Dictionary<string, int> quantities = new();
+    private decimal balance;
+    private string? error;
+
+    protected override void OnInitialized()
+    {
+        quantities = Data.Products.ToDictionary(p => p.Name, p => 0);
+    }
+
+    private void Continue()
+    {
+        var lines = quantities.Where(p => p.Value > 0)
+            .Select(p => new OrderLine(p.Key, p.Value)).ToArray();
+        if (lines.Length == 0)
+        {
+            error = "Wybierz co najmniej jedną sztukę produktu.";
+            return;
+        }
+        Data.Draft = lines;
+        Data.Balance = balance;
+        Navigation.NavigateTo("/platnosc");
+    }
+}

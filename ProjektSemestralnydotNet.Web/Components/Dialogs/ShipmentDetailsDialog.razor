@@ -1,0 +1,14 @@
+<Modal Title="Szczegóły wysyłki" OnClose="OnClose">
+    <p>Zamówienie #@Item.OrderId · @Item.Status</p>
+    <button disabled="@(Item.Status == Delivered)" @onclick="Deliver">Dostarcz teraz</button>
+</Modal>
+@code {
+    [Parameter, EditorRequired] public Shipment Item { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    private const string Delivered = "Dostarczona";
+    private async Task Deliver()
+    {
+        Item.Status = Delivered;
+        await OnClose.InvokeAsync();
+    }
+}
